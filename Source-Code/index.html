@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColourCalm — Mindful Colouring &amp; Relaxation</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Desktop Navigation -->
+    <header class="top-bar">
+      <div class="brand" role="button" tabindex="0" data-nav="studio" aria-label="ColourCalm Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">ColourCalm</span>
+      </div>
+
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <button class="nav-pill is-active" data-nav="studio">Studio</button>
+        <button class="nav-pill" data-nav="mindful">Mindful</button>
+        <button class="nav-pill" data-nav="gallery">Gallery</button>
+        <button class="nav-pill" data-nav="stats">Stats</button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-btn" type="button" data-nav="settings" aria-label="Settings" title="Settings">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="main-content" class="main-content">
+      <!-- Studio View -->
+      <section id="view-studio" class="view is-active" aria-labelledby="studio-heading">
+        <div class="view-header">
+          <div>
+            <h1 id="studio-heading">Colouring Studio</h1>
+            <p class="subtitle">Breathe in, pick a pastel shade, and bring a mandala to life.</p>
+          </div>
+          <span class="badge badge-lilac">Offline-First</span>
+        </div>
+        <div id="studio-root" class="card studio-placeholder">
+          <div class="empty-state">
+            <div class="empty-orb" aria-hidden="true">🎨</div>
+            <h2>Mandala &amp; Adult Colouring Canvas</h2>
+            <p>Interactive mandala templates, flood-fill colouring, and custom palettes are coming in M2.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mindful Timer & Sounds View -->
+      <section id="view-mindful" class="view" aria-labelledby="mindful-heading" hidden>
+        <div class="view-header">
+          <div>
+            <h1 id="mindful-heading">Mindful Timer &amp; Sounds</h1>
+            <p class="subtitle">Pair gentle ambient soundscapes with a quiet mindful-minute session.</p>
+          </div>
+          <span class="badge badge-sage">Web Audio</span>
+        </div>
+        <div id="mindful-root" class="card">
+          <div class="empty-state">
+            <div class="empty-orb" aria-hidden="true">🌿</div>
+            <h2>Relaxing Soundscapes &amp; Timer</h2>
+            <p>Rain, ocean, forest chimes, and mindful-minute timer controls are coming in M4.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal Gallery View -->
+      <section id="view-gallery" class="view" aria-labelledby="gallery-heading" hidden>
+        <div class="view-header">
+          <div>
+            <h1 id="gallery-heading">Personal Gallery</h1>
+            <p class="subtitle">Your saved artworks, ready to revisit, download, or share.</p>
+          </div>
+          <span class="badge badge-peach">IndexedDB</span>
+        </div>
+        <div id="gallery-root" class="card">
+          <div class="empty-state">
+            <div class="empty-orb" aria-hidden="true">🖼️</div>
+            <h2>Saved Artworks</h2>
+            <p>Save, view, download, share, and delete your finished pieces in M5.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Stats View -->
+      <section id="view-stats" class="view" aria-labelledby="stats-heading" hidden>
+        <div class="view-header">
+          <div>
+            <h1 id="stats-heading">Weekly Relaxation Stats</h1>
+            <p class="subtitle">Daily mindful minutes, colouring streaks, and C++ WebAssembly insights.</p>
+          </div>
+          <span class="badge badge-sky">C++ WASM</span>
+        </div>
+        <div id="stats-root" class="card">
+          <div class="empty-state">
+            <div class="empty-orb" aria-hidden="true">📊</div>
+            <h2>Weekly Progress &amp; Streaks</h2>
+            <p>WASM-powered weekly relaxation statistics and daily activity tracking arrive in M3 &amp; M6.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings View -->
+      <section id="view-settings" class="view" aria-labelledby="settings-heading" hidden>
+        <div class="view-header">
+          <div>
+            <h1 id="settings-heading">Settings &amp; Preferences</h1>
+            <p class="subtitle">Customize your calming environment and local storage preferences.</p>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="card">
+            <h3>Appearance</h3>
+            <p class="muted">Switch between Pastel Light and Twilight Dark modes.</p>
+            <button id="settings-theme-btn" class="btn btn-primary" type="button">
+              Switch Theme
+            </button>
+          </div>
+          <div class="card">
+            <h3>Offline Storage</h3>
+            <p class="muted">All artworks, palettes, and relaxation logs stay privately in your browser.</p>
+            <div class="action-group">
+              <span class="badge badge-sage">100% Local</span>
+              <button id="settings-reset-btn" class="btn btn-soft btn-sm" type="button">Reset Local Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Gallery Full-Screen Preview Modal -->
+    <div id="gallery-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-art-title">
+      <div class="modal-card">
+        <div class="canvas-toolbar">
+          <h3 id="modal-art-title" style="margin: 0;">Artwork Preview</h3>
+          <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close Preview">✕</button>
+        </div>
+        <img id="modal-art-img" class="modal-img" alt="Saved artwork preview" />
+        <p id="modal-art-meta" class="muted"></p>
+        <div class="action-group">
+          <button id="modal-download-btn" class="btn btn-primary btn-sm" type="button">Download PNG</button>
+          <button id="modal-share-btn" class="btn btn-soft btn-sm" type="button">Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bottom-nav-item is-active" data-nav="studio" type="button">
+        <span class="nav-icon" aria-hidden="true">🎨</span>
+        <span class="nav-label">Studio</span>
+      </button>
+      <button class="bottom-nav-item" data-nav="mindful" type="button">
+        <span class="nav-icon" aria-hidden="true">🌿</span>
+        <span class="nav-label">Mindful</span>
+      </button>
+      <button class="bottom-nav-item" data-nav="gallery" type="button">
+        <span class="nav-icon" aria-hidden="true">🖼️</span>
+        <span class="nav-label">Gallery</span>
+      </button>
+      <button class="bottom-nav-item" data-nav="stats" type="button">
+        <span class="nav-icon" aria-hidden="true">📊</span>
+        <span class="nav-label">Stats</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

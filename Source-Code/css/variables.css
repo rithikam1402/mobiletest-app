@@ -1,0 +1,73 @@
+/* ColourCalm — Soothing Pastel Light & Dark Theme Variables */
+:root {
+  --bg-primary: #faf8ff;
+  --bg-secondary: #f2eefb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #fdfcff;
+
+  --text-primary: #2b2d42;
+  --text-secondary: #5c6078;
+  --text-muted: #8a8ea6;
+
+  --pastel-lilac: #cdb4db;
+  --pastel-lilac-soft: #f0e6f7;
+  --pastel-peach: #ffc8dd;
+  --pastel-peach-soft: #ffe8f1;
+  --pastel-sage: #b8e0d2;
+  --pastel-sage-soft: #e6f5ef;
+  --pastel-sky: #a8dadc;
+  --pastel-sky-soft: #e4f4f5;
+
+  --accent: #7f6aa8;
+  --accent-hover: #6c5796;
+  --accent-text: #ffffff;
+
+  --border-subtle: rgba(127, 106, 168, 0.14);
+  --shadow-soft: 0 10px 30px rgba(72, 58, 107, 0.07);
+  --shadow-card: 0 4px 16px rgba(72, 58, 107, 0.05);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --transition-fast: 180ms ease;
+  --transition-smooth: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #171723;
+  --bg-secondary: #1f1f30;
+  --bg-surface: #252538;
+  --bg-elevated: #2c2c42;
+
+  --text-primary: #eeecf7;
+  --text-secondary: #b9b7cc;
+  --text-muted: #8a88a3;
+
+  --pastel-lilac: #9d84b7;
+  --pastel-lilac-soft: rgba(157, 132, 183, 0.18);
+  --pastel-peach: #d98aa8;
+  --pastel-peach-soft: rgba(217, 138, 168, 0.18);
+  --pastel-sage: #7fb8a6;
+  --pastel-sage-soft: rgba(127, 184, 166, 0.18);
+  --pastel-sky: #79aeb2;
+  --pastel-sky-soft: rgba(121, 174, 178, 0.18);
+
+  --accent: #a992d4;
+  --accent-hover: #bca8e2;
+  --accent-text: #171723;
+
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ColourCalm — Test Runner</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 1.5rem; background: #faf8ff; color: #2b2d42; }
+    .pass { color: #2a7f62; font-weight: 600; }
+    .fail { color: #c1121f; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>ColourCalm Browser Test Runner</h1>
+  <ul id="results"></ul>
+  <script type="module">
+    import { loadWasmEngine, computeCoveragePercent, computeWeeklyStats, hexToRgb } from "../js/wasm-bridge.js";
+    import { TEMPLATES } from "../js/templates.js";
+
+    const list = document.getElementById("results");
+    function assert(name, cond) {
+      const li = document.createElement("li");
+      li.className = cond ? "pass" : "fail";
+      li.textContent = `${cond ? "PASS" : "FAIL"}: ${name}`;
+      list.appendChild(li);
+    }
+
+    const wasm = await loadWasmEngine();
+    assert("WASM module loads", wasm.active === true);
+    assert("colourcalm_version() === 1", wasm.exports?.colourcalm_version() === 1);
+    assert("computeCoveragePercent(6, 24) === 25", computeCoveragePercent(6, 24) === 25);
+    assert("hexToRgb('#CDB4DB') parses correctly", hexToRgb("#CDB4DB").r === 205);
+    const stats = computeWeeklyStats([10, 0, 5, 15, 20, 5, 10]);
+    assert("computeWeeklyStats total === 65", stats.total === 65);
+    assert("computeWeeklyStats streak === 5", stats.streak === 5);
+    assert("TEMPLATES has 4 designs", TEMPLATES.length === 4);
+  </script>
+</body>
+</html>
