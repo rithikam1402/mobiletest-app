@@ -1,0 +1,8 @@
+Source-Code/node_modules/
+Source-Code/www/
+Source-Code/android/.gradle/
+Source-Code/android/app/build/
+Source-Code/android/build/
+Source-Code/android/local.properties
+*.iml
+.DS_Store

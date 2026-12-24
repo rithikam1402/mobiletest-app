@@ -2,5 +2,9 @@
   "name": "colourcalm",
   "version": "1.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare-www.mjs",
+    "cap:sync": "npm run build && npx cap sync android"
+  }
 }
