@@ -2,6 +2,26 @@
 
 ---
 
+## [46454af] - 2026-12-24 10:26:16 IST
+
+- **Progression**: `31f5221` --> `d9217df` --> `46454af`
+- **Old Commit Hash**: `31f5221`
+- **New Commit Hash**: `46454af`
+- **Timestamp (IST)**: `2026-12-24 10:26:16 IST`
+- **Commit Message**: `ci(android): add Capacitor config and GitHub Actions APK build workflow`
+
+### Progression Summary
+Added Capacitor configuration (`capacitor.config.json`) and a `prepare-www.mjs` build script in `Source-Code/` to package the web app into `www/`.
+Created `.github/workflows/build-apk.yml` to build `ColourCalm-debug-apk` (`app-debug.apk`) automatically on GitHub Actions using Ubuntu, Node 22, Java 21, and Gradle.
+Added `.gitignore` to exclude `node_modules/`, `www/`, and Android Gradle build artifacts.
+
+### Keylogger Report
+The latest keylogger file (`2026-12-24__08-11-25.log`, `1.2KB`) has not grown since the previous checkpoint because `klog.exe` is not built or running.
+The user requested converting ColourCalm into an APK and approved Option 1 (Capacitor + GitHub Actions) and the commit via chat.
+All 5 configuration and workflow files in this commit were authored and verified by the assistant.
+
+---
+
 ## [31f5221] - 2026-12-24 09:16:13 IST
 
 - **Progression**: `(root)` --> `31f5221`
